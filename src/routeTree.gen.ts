@@ -35,6 +35,7 @@ import { Route as mainDashboardKanbanRouteRouteImport } from './routes/(main)/da
 import { Route as mainDashboardLogisticsRouteRouteImport } from './routes/(main)/dashboard/logistics/route'
 import { Route as mainDashboardMailRouteRouteImport } from './routes/(main)/dashboard/mail/route'
 import { Route as mainDashboardPatientMonitoringRouteRouteImport } from './routes/(main)/dashboard/patient-monitoring/route'
+import { Route as mainDashboardPosRouteRouteImport } from './routes/(main)/dashboard/pos/route'
 import { Route as mainDashboardProductivityRouteRouteImport } from './routes/(main)/dashboard/productivity/route'
 import { Route as mainDashboardProductsRouteRouteImport } from './routes/(main)/dashboard/products/route'
 import { Route as mainDashboardProfileRouteRouteImport } from './routes/(main)/dashboard/profile/route'
@@ -194,6 +195,11 @@ const mainDashboardPatientMonitoringRouteRoute =
     path: '/patient-monitoring',
     getParentRoute: () => mainDashboardRouteRoute,
   } as any)
+const mainDashboardPosRouteRoute = mainDashboardPosRouteRouteImport.update({
+  id: '/pos',
+  path: '/pos',
+  getParentRoute: () => mainDashboardRouteRoute,
+} as any)
 const mainDashboardProductivityRouteRoute =
   mainDashboardProductivityRouteRouteImport.update({
     id: '/productivity',
@@ -297,6 +303,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/logistics': typeof mainDashboardLogisticsRouteRoute
   '/dashboard/mail': typeof mainDashboardMailRouteRoute
   '/dashboard/patient-monitoring': typeof mainDashboardPatientMonitoringRouteRoute
+  '/dashboard/pos': typeof mainDashboardPosRouteRoute
   '/dashboard/productivity': typeof mainDashboardProductivityRouteRoute
   '/dashboard/products': typeof mainDashboardProductsRouteRoute
   '/dashboard/profile': typeof mainDashboardProfileRouteRoute
@@ -338,6 +345,7 @@ export interface FileRoutesByTo {
   '/dashboard/logistics': typeof mainDashboardLogisticsRouteRoute
   '/dashboard/mail': typeof mainDashboardMailRouteRoute
   '/dashboard/patient-monitoring': typeof mainDashboardPatientMonitoringRouteRoute
+  '/dashboard/pos': typeof mainDashboardPosRouteRoute
   '/dashboard/productivity': typeof mainDashboardProductivityRouteRoute
   '/dashboard/products': typeof mainDashboardProductsRouteRoute
   '/dashboard/profile': typeof mainDashboardProfileRouteRoute
@@ -381,6 +389,7 @@ export interface FileRoutesById {
   '/(main)/dashboard/logistics': typeof mainDashboardLogisticsRouteRoute
   '/(main)/dashboard/mail': typeof mainDashboardMailRouteRoute
   '/(main)/dashboard/patient-monitoring': typeof mainDashboardPatientMonitoringRouteRoute
+  '/(main)/dashboard/pos': typeof mainDashboardPosRouteRoute
   '/(main)/dashboard/productivity': typeof mainDashboardProductivityRouteRoute
   '/(main)/dashboard/products': typeof mainDashboardProductsRouteRoute
   '/(main)/dashboard/profile': typeof mainDashboardProfileRouteRoute
@@ -425,6 +434,7 @@ export interface FileRouteTypes {
     | '/dashboard/logistics'
     | '/dashboard/mail'
     | '/dashboard/patient-monitoring'
+    | '/dashboard/pos'
     | '/dashboard/productivity'
     | '/dashboard/products'
     | '/dashboard/profile'
@@ -466,6 +476,7 @@ export interface FileRouteTypes {
     | '/dashboard/logistics'
     | '/dashboard/mail'
     | '/dashboard/patient-monitoring'
+    | '/dashboard/pos'
     | '/dashboard/productivity'
     | '/dashboard/products'
     | '/dashboard/profile'
@@ -508,6 +519,7 @@ export interface FileRouteTypes {
     | '/(main)/dashboard/logistics'
     | '/(main)/dashboard/mail'
     | '/(main)/dashboard/patient-monitoring'
+    | '/(main)/dashboard/pos'
     | '/(main)/dashboard/productivity'
     | '/(main)/dashboard/products'
     | '/(main)/dashboard/profile'
@@ -721,6 +733,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof mainDashboardPatientMonitoringRouteRouteImport
       parentRoute: typeof mainDashboardRouteRoute
     }
+    '/(main)/dashboard/pos': {
+      id: '/(main)/dashboard/pos'
+      path: '/pos'
+      fullPath: '/dashboard/pos'
+      preLoaderRoute: typeof mainDashboardPosRouteRouteImport
+      parentRoute: typeof mainDashboardRouteRoute
+    }
     '/(main)/dashboard/productivity': {
       id: '/(main)/dashboard/productivity'
       path: '/productivity'
@@ -841,6 +860,7 @@ interface mainDashboardRouteRouteChildren {
   mainDashboardLogisticsRouteRoute: typeof mainDashboardLogisticsRouteRoute
   mainDashboardMailRouteRoute: typeof mainDashboardMailRouteRoute
   mainDashboardPatientMonitoringRouteRoute: typeof mainDashboardPatientMonitoringRouteRoute
+  mainDashboardPosRouteRoute: typeof mainDashboardPosRouteRoute
   mainDashboardProductivityRouteRoute: typeof mainDashboardProductivityRouteRoute
   mainDashboardProductsRouteRoute: typeof mainDashboardProductsRouteRoute
   mainDashboardProfileRouteRoute: typeof mainDashboardProfileRouteRoute
@@ -875,6 +895,7 @@ const mainDashboardRouteRouteChildren: mainDashboardRouteRouteChildren = {
   mainDashboardMailRouteRoute: mainDashboardMailRouteRoute,
   mainDashboardPatientMonitoringRouteRoute:
     mainDashboardPatientMonitoringRouteRoute,
+  mainDashboardPosRouteRoute: mainDashboardPosRouteRoute,
   mainDashboardProductivityRouteRoute: mainDashboardProductivityRouteRoute,
   mainDashboardProductsRouteRoute: mainDashboardProductsRouteRoute,
   mainDashboardProfileRouteRoute: mainDashboardProfileRouteRoute,
