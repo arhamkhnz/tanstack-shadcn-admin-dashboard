@@ -31,10 +31,10 @@
     "@tailwindcss/vite": "^4.3.5",
     "@tanstack/react-devtools": "^0.10.17",
     "@tanstack/react-router": "latest",
-    "@tanstack/react-router-devtools": "^1.167.5",
-    "@tanstack/react-router-ssr-query": "^1.167.3",
-    "@tanstack/react-start": "^1.170.1",
-    "@tanstack/react-table": "^9.3.7",
+    "@tanstack/react-router-devtools": "^1.167.7",
+    "@tanstack/react-router-ssr-query": "^1.167.4",
+    "@tanstack/react-start": "^1.170.3",
+    "@tanstack/react-table": "^9.3.8",
     "@tanstack/router-plugin": "^1.132.0",
     "class-variance-authority": "^0.7.1",
     "cmdk": "^1.1.1",
@@ -44,12 +44,12 @@
     "embla-carousel-react": "^8.6.0",
     "input-otp": "^1.5.0",
     "lucide-react": "^1.96.0",
-    "nitro": "^3.0.260903-beta",
+    "nitro": "^3.0.26122300",
     "react": "^19.3.1",
     "react-day-picker": "^10.0.3",
     "react-dom": "^19.3.1",
     "react-hook-form": "^7.94.0",
-    "react-resizable-panels": "^4.28.0",
+    "react-resizable-panels": "^4.28.1",
     "recharts": "^3.8.0",
     "shadcn": "^4.24.1",
     "shiki": "^4.8.2",
@@ -64,7 +64,7 @@
   "devDependencies": {
     "@biomejs/biome": "^2.6.12",
     "@tanstack/devtools-vite": "^0.8.8",
-    "@tanstack/router-cli": "^1.168.2",
+    "@tanstack/router-cli": "^1.168.4",
     "@types/d3-geo": "^3.1.1",
     "@types/node": "^22.20.8",
     "@types/react": "^19.3.4",
@@ -75,6 +75,6 @@
     "lint-staged": "^17.7.1",
     "ts-node": "^10.9.2",
     "typescript": "^6.0.3",
-    "vite": "^8.4.5"
+    "vite": "^8.4.6"
   }
 }
