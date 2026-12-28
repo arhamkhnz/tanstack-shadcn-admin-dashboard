@@ -31,6 +31,7 @@ import {
 } from "@/components/ui/sidebar";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { getInitials } from "@/lib/utils";
+import { ScreenGuide } from "@/routes/(main)/-components/screen-guide";
 
 import { accounts, type MailNavItem, mailNavigation } from "./data";
 
@@ -123,7 +124,12 @@ export function MailSidebar() {
         </SidebarGroup>
       </SidebarContent>
       <SidebarFooter>
-        <SidebarMenu className="gap-1">{mailNavigation.navFooter.map(renderNavItem)}</SidebarMenu>
+        <SidebarMenu className="gap-1">
+          {/* To remove the guide from Mail, delete <ScreenGuide /> and its import.
+              To disable all guides, set APP_CONFIG.showScreenGuide to false in src/config/app-config.ts. */}
+          <ScreenGuide />
+          {mailNavigation.navFooter.map(renderNavItem)}
+        </SidebarMenu>
       </SidebarFooter>
     </Sidebar>
   );

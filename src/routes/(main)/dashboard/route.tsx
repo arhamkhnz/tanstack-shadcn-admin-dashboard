@@ -7,10 +7,10 @@ import { cn } from "cn";
 import { Separator } from "@/components/ui/separator";
 import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { users } from "@/data/users";
+import { ScreenGuide } from "@/routes/(main)/-components/screen-guide";
 import { getDashboardLayout } from "@/server/server-actions";
 
 import { AccountSwitcher } from "./-components/header/account-switcher";
-import { GitHubRepositoriesMenu } from "./-components/header/github-repositories-menu";
 import { LayoutControls } from "./-components/header/layout-controls";
 import { SearchDialog } from "./-components/header/search-dialog";
 import { ThemeSwitcher } from "./-components/header/theme-switcher";
@@ -61,9 +61,12 @@ function DashboardLayout() {
               <SearchDialog />
             </div>
             <div className="flex items-center gap-2">
+              {/* To remove the entire menu from the dashboard header, delete <ScreenGuide /> and its import.
+                  To disable all guides, set APP_CONFIG.showScreenGuide to false in src/config/app-config.ts.
+                  This keeps the Editions menu in the dashboard header. */}
+              <ScreenGuide />
               <LayoutControls />
               <ThemeSwitcher />
-              <GitHubRepositoriesMenu />
               <AccountSwitcher users={users} />
             </div>
           </div>

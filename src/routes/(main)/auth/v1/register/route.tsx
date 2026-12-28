@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
-import { Command } from "lucide-react";
+import { AppLogo } from "@/components/app-logo";
+import { ScreenGuide } from "@/routes/(main)/-components/screen-guide";
 
 import { RegisterForm } from "../../-components/register-form";
 import { GoogleButton } from "../../-components/social-auth/google-button";
@@ -12,6 +13,11 @@ export const Route = createFileRoute("/(main)/auth/v1/register")({
 function RegisterV1() {
   return (
     <div className="flex h-dvh">
+      {/* To remove the guide from this signup page, delete the div below and the ScreenGuide import.
+          To disable all guides, set APP_CONFIG.showScreenGuide to false in src/config/app-config.ts. */}
+      <div className="absolute top-2 left-2">
+        <ScreenGuide />
+      </div>
       <div className="bg-background flex w-full items-center justify-center p-8 lg:w-2/3">
         <div className="w-full max-w-md space-y-10 py-24 lg:py-32">
           <div className="space-y-4 text-center">
@@ -36,7 +42,7 @@ function RegisterV1() {
       <div className="bg-primary hidden lg:block lg:w-1/3">
         <div className="flex h-full flex-col items-center justify-center p-12 text-center">
           <div className="space-y-6">
-            <Command className="text-primary-foreground mx-auto size-12" />
+            <AppLogo className="text-primary-foreground mx-auto size-12" />
             <div className="space-y-2">
               <h1 className="text-primary-foreground text-5xl font-light">Welcome!</h1>
               <p className="text-primary-foreground/80 text-xl">You&apos;re in the right place.</p>

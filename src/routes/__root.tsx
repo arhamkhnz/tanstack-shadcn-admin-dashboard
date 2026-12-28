@@ -1,5 +1,5 @@
 import { TanStackDevtools } from "@tanstack/react-devtools";
-import { createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
+import { createRootRoute, HeadContent, redirect, Scripts } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 
 import { Toaster } from "@/components/ui/toast";
@@ -15,6 +15,16 @@ import { NotFound } from "./-components/not-found";
 import { RootError } from "./-components/root-error";
 
 export const Route = createRootRoute({
+  beforeLoad: ({ location }) => {
+    if (location.pathname === "/login" || location.pathname === "/register") {
+      throw redirect({
+        to: location.pathname === "/login" ? "/auth/v1/login" : "/auth/v1/register",
+        statusCode: 308,
+        replace: true,
+        search: true,
+      });
+    }
+  },
   head: () => ({
     meta: [
       {

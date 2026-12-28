@@ -1,144 +1,155 @@
-# TanStack Start Admin Template with TypeScript & Shadcn UI
+# Studio Admin — TanStack Start + Base UI
 
-**Studio Admin** - Includes multiple dashboards, authentication layouts, customizable theme presets, and more.
+A free, open-source admin dashboard template with 28 ready-to-use screens, built with TanStack Start, TypeScript, Tailwind CSS, and shadcn/ui. Start with one screen or use them all.
 
-<img src="https://github.com/arhamkhnz/tanstack-shadcn-admin-dashboard/blob/main/media/dashboard.png?version=5" alt="Dashboard Screenshot">
+[![Open demo](./media/open-demo.svg)](https://studio-admin.arhamkhnz.com/dashboard/default)&ensp;[![Get started](./media/get-started.svg)](#getting-started)
 
-Most admin templates I found, free or paid, felt cluttered, outdated, or too rigid. I built this as a cleaner alternative with features often missing in others, such as theme toggling and layout controls, while keeping the design modern, minimal, and flexible.
+[![Studio Admin’s shared Radix UI demo in dark mode showing revenue, customer activity, and account growth](./media/default/default-dark.webp)](https://studio-admin.arhamkhnz.com/dashboard/default)
 
-> **View demo:** [studio admin](https://studio-admin.arhamkhnz.com)
-
-> [!NOTE]
-> Looking for the Next.js version? Check out [arhamkhnz/next-shadcn-admin-dashboard](https://github.com/arhamkhnz/next-shadcn-admin-dashboard).
->
-> Looking for the Next.js Base UI version? Check out [arhamkhnz/next-shadcn-admin-dashboard-baseui](https://github.com/arhamkhnz/next-shadcn-admin-dashboard-baseui).
->
-> Looking for the Next.js React Aria version? Check out [arhamkhnz/next-shadcn-admin-dashboard-aria](https://github.com/arhamkhnz/next-shadcn-admin-dashboard-aria).
-
-> [!TIP]
-> If you're looking for individual blocks, please refer to [Studio Blocks](https://studio-blocks.arhamkhnz.com/).
+Most admin templates I came across, free or paid, felt cluttered, outdated, or too rigid. I wanted something clean and minimal, with the flexibility to change themes, fonts, and layouts without touching the code. So I built Studio Admin.
 
 ## Features
 
-- Built with TanStack Start, React 19, TypeScript, Tailwind CSS v4, and Shadcn UI  
-- Responsive and mobile-friendly  
-- Customizable theme presets (light/dark modes with color schemes like Tangerine, Brutalist, and more)  
-- Flexible layouts (collapsible sidebar, variable content widths)  
-- Authentication flows and screens  
-- Prebuilt dashboards (Default, CRM, Finance, Analytics, Productivity) plus legacy variants  
-- Role-Based Access Control (RBAC) with config-driven UI and multi-tenant support *(planned)*  
+- 28 ready-to-use screens across four editions
+- Responsive layouts with light, dark, and system modes
+- 4 theme presets, 19 fonts, and 3 sidebar styles
+- Interactive charts, filterable tables, and forms
+- Global search, adjustable content width, and a collapsible sidebar
+- Sample data included, with no database or API keys required
+- Free for personal and commercial use under the [MIT License](./LICENSE)
 
-> [!NOTE]
-> The default dashboard uses the **shadcn neutral** theme.  
-> It also includes additional color presets inspired by [Tweakcn](https://tweakcn.com):  
->
-> - Tangerine  
-> - Neo Brutalism  
-> - Soft Pop  
->
-> You can create more presets by following the same structure as the existing ones.
+## Editions
 
-## Tech Stack
+All four editions include the same screens. Choose the one that fits your team's tech stack and project requirements.
 
-- **Framework**: TanStack Start, React 19, TypeScript, Tailwind CSS v4  
-- **UI Components**: Shadcn UI  
-- **Validation**: Zod  
-- **Forms & State Management**: React Hook Form, Zustand  
-- **Tables & Data Handling**: TanStack Table  
-- **Tooling & DX**: Vite, Nitro, Biome, Husky  
+| Framework | UI library | Repository |
+| --- | --- | --- |
+| Next.js | Radix UI | [View on GitHub ↗](https://github.com/arhamkhnz/next-shadcn-admin-dashboard) |
+| Next.js | Base UI | [View on GitHub ↗](https://github.com/arhamkhnz/next-shadcn-admin-dashboard-baseui) |
+| Next.js | React Aria | [View on GitHub ↗](https://github.com/arhamkhnz/next-shadcn-admin-dashboard-aria) |
+| TanStack Start | Base UI | **Current repository** |
 
 ## Screens
 
-### Available
-- Default Dashboard  
-- CRM Dashboard  
-- Finance Dashboard  
-- Analytics Dashboard  
-- Productivity Dashboard  
-- E-commerce Dashboard  
-- Academy Dashboard  
-- Logistics Dashboard  
-- Infrastructure Dashboard  
-- File Manager  
-- Patient Monitoring  
-- Crypto Dashboard  
-- POS Dashboard
-- HR Dashboard  
-- Products Page  
-- Profile  
-- Email Page  
-- Chat Page  
-- Calendar Page  
-- Kanban Board
-- Tasks Page
-- Invoice Page
-- Users Management
-- Roles Management
-- Authentication (4 screens)
-- Legacy: Default v1, CRM v1, Finance v1, Analytics v1
+The preview and screen links use the shared Next.js + Radix UI demo. [Run this edition locally](#run-locally) and open **Code & editions** on any screen to view its TanStack Start source.
 
-### Planned
-- Healthcare Dashboard
-- Restaurant Dashboard
-- Hotel Dashboard
+- [Overview](https://studio-admin.arhamkhnz.com/dashboard/default)
+- [CRM](https://studio-admin.arhamkhnz.com/dashboard/crm)
+- [Finance](https://studio-admin.arhamkhnz.com/dashboard/finance)
+- [Analytics](https://studio-admin.arhamkhnz.com/dashboard/analytics)
+- [Productivity](https://studio-admin.arhamkhnz.com/dashboard/productivity)
+- [E-commerce](https://studio-admin.arhamkhnz.com/dashboard/ecommerce)
+- [Academy](https://studio-admin.arhamkhnz.com/dashboard/academy)
+- [Logistics](https://studio-admin.arhamkhnz.com/dashboard/logistics)
+- [Infrastructure](https://studio-admin.arhamkhnz.com/dashboard/infrastructure)
+- [File manager](https://studio-admin.arhamkhnz.com/dashboard/file-manager)
+- [Patient monitoring](https://studio-admin.arhamkhnz.com/dashboard/patient-monitoring)
+- [Crypto](https://studio-admin.arhamkhnz.com/dashboard/crypto)
+- [Point of sale](https://studio-admin.arhamkhnz.com/dashboard/pos)
+- [HR](https://studio-admin.arhamkhnz.com/dashboard/hr)
+- [Products](https://studio-admin.arhamkhnz.com/dashboard/products)
+- [Mail](https://studio-admin.arhamkhnz.com/mail)
+- [Chat](https://studio-admin.arhamkhnz.com/chat)
+- [Calendar](https://studio-admin.arhamkhnz.com/dashboard/calendar)
+- [Kanban](https://studio-admin.arhamkhnz.com/dashboard/kanban)
+- [Tasks](https://studio-admin.arhamkhnz.com/dashboard/tasks)
+- [Invoice](https://studio-admin.arhamkhnz.com/dashboard/invoice)
+- [Profile](https://studio-admin.arhamkhnz.com/dashboard/profile)
+- [Users](https://studio-admin.arhamkhnz.com/dashboard/users)
+- [Roles & permissions](https://studio-admin.arhamkhnz.com/dashboard/roles)
+- [Split-screen login](https://studio-admin.arhamkhnz.com/auth/v1/login)
+- [Branded login](https://studio-admin.arhamkhnz.com/auth/v2/login)
+- [Split-screen signup](https://studio-admin.arhamkhnz.com/auth/v1/register)
+- [Branded signup](https://studio-admin.arhamkhnz.com/auth/v2/register)
 
-## Colocation File System Architecture
+_\* The demo uses sample data. To enable sign-in and permissions, connect your own authentication provider and backend._
 
-This project follows a **colocation-based architecture** each feature keeps its own pages, components, and logic inside its route folder.  
-Shared UI, hooks, and configuration live at the top level, making the codebase modular, scalable, and easier to maintain as the app grows.
+### Roadmap
 
-For a full breakdown of the routing structure, see the [TanStack Router File-Based Routing documentation](https://tanstack.com/router/latest/docs/framework/react/routing/file-based-routing).
+- Healthcare dashboard
+- Restaurant dashboard
+- Hotel dashboard
+- Role-based access control
+- Multi-tenancy support
 
-## Getting Started
-
-You can run this project locally, or deploy it instantly with Vercel.
+## Getting started
 
 ### Deploy with Vercel
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Farhamkhnz%2Ftanstack-shadcn-admin-dashboard)
 
-_Deploy your own copy with one click._
-
 ### Run locally
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/arhamkhnz/tanstack-shadcn-admin-dashboard.git
-   ```
-   
-2. **Navigate into the project**
-   ```bash
-    cd tanstack-shadcn-admin-dashboard
-   ```
-   
-3. **Install dependencies**
-   ```bash
-    npm install
-   ```
+We recommend Node.js 22.22.1 or later and npm.
 
-4. **Start the development server**
-   ```bash
-    npm run dev
-   ```
+Run the following commands for the TanStack Start + Base UI edition.
 
-Your app will be running at [http://localhost:3000](http://localhost:3000)
-
-### Formatting and Linting
-
-Format, lint, and organize imports
 ```bash
-npx @biomejs/biome check --write
+git clone https://github.com/arhamkhnz/tanstack-shadcn-admin-dashboard.git
+cd tanstack-shadcn-admin-dashboard
+npm install
+npm run dev
 ```
-> For more information on available rules, fixes, and CLI options, refer to the [Biome documentation](https://biomejs.dev/).
+
+Open [localhost:3000](http://localhost:3000) or the URL shown in your terminal.
+
+Questions about setup or customization? [Read the FAQ ↗](https://studio-admin.arhamkhnz.com/#faq)
+
+[Legacy dashboards](./src/routes/%28main%29/dashboard/%28legacy%29) include earlier versions of Overview, CRM, Finance, and Analytics.
+
+## Tech stack
+
+- TanStack Start, TanStack Router, React 19, TypeScript
+- Tailwind CSS v4, shadcn/ui, Base UI
+- TanStack Table, Recharts
+- React Hook Form, Zod, Zustand
+- Vite, Nitro, Biome, Husky
+
+## Project structure
+
+Each screen keeps its components, data, and logic close to its route. Shared components and utilities live outside the route folders.
+
+```text
+src/
+├── routes/
+│   ├── (external)/         Redirect to the default dashboard
+│   └── (main)/
+│       ├── dashboard/      Dashboard screens
+│       ├── auth/           Login and signup layouts
+│       ├── chat/           Chat
+│       └── mail/           Mail
+├── components/             Shared components
+├── config/                 App settings, screen guides, and editions
+├── hooks/                  Shared hooks
+├── lib/                    Utilities and preferences
+├── navigation/             Sidebar navigation
+├── server/                 Server functions
+└── styles/                 Themes and presets
+```
+
+Each screen uses `route.tsx` and keeps its components and data in `-components/`. See [TanStack Router’s file-based routing guide](https://tanstack.com/router/latest/docs/framework/react/routing/file-based-routing).
+
+## Customization
+
+Open **Preferences** in the [dashboard](https://studio-admin.arhamkhnz.com/dashboard/default) to change the theme, font, and layout.
+
+- Update your app name and repository in `src/config/app-config.ts`.
+- Set `showScreenGuide` to `false` to disable screen guides.
+
+## Contributing
+
+Contributions are welcome. Please read the [contribution guidelines](./CONTRIBUTING.md) before opening a pull request.
+
+Have a screen or feature in mind? [Open an issue ↗](https://github.com/arhamkhnz/tanstack-shadcn-admin-dashboard/issues/new)
+
+## Support the project
+
+❤️ [Sponsor Studio Admin](https://github.com/sponsors/arhamkhnz) and I’ll feature your name or logo here in the README.
+
+## License
+
+Released under the [MIT License](./LICENSE).
 
 ---
 
-> [!IMPORTANT]  
-> This project is updated frequently. If you’re working from a fork or an older clone, pull the latest changes before syncing. Some updates may include breaking changes.
-
----
-
-Contributions are welcome. Feel free to open issues, feature requests, or start a discussion.
-
-
-**Happy Vibe Coding!**
+Built by [@arhamkhnz](https://arhamkhnz.com).

@@ -18,14 +18,10 @@ const formSchema = z
     path: ["confirmPassword"],
   });
 
-const onSubmit = (data: z.infer<typeof formSchema>) => {
+const onSubmit = () => {
   toast.add({
-    title: "You submitted the following values",
-    description: (
-      <pre className="mt-2 w-[320px] rounded-md bg-neutral-950 p-4">
-        <code className="text-white">{JSON.stringify(data, null, 2)}</code>
-      </pre>
-    ),
+    title: "Sign-up demo complete.",
+    description: "You can explore the dashboard without creating an account.",
   });
 };
 

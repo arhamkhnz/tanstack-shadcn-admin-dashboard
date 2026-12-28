@@ -1,10 +1,10 @@
-import packageJson from "../../package.json";
-
 const currentYear = new Date().getFullYear();
 
 export const APP_CONFIG = {
   name: "Studio Admin",
-  version: packageJson.version,
+  repository: "https://github.com/arhamkhnz/tanstack-shadcn-admin-dashboard",
+  // Set to false to disable screen guides globally. The dashboard header keeps the Editions menu.
+  showScreenGuide: true as boolean,
   copyright: `© ${currentYear}, Studio Admin.`,
   meta: {
     title: "Studio Admin - Modern TanStack Start Dashboard Starter Template",

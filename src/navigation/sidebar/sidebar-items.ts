@@ -23,7 +23,6 @@ import {
   ScanBarcode,
   Server,
   ShoppingBag,
-  SquareArrowUpRight,
   UserRound,
   Users,
 } from "lucide-react";
@@ -33,31 +32,25 @@ import type { FileRoutesByTo } from "@/routeTree.gen";
 export type NavBadge = "new" | "updated" | "soon";
 export type AppPath = keyof FileRoutesByTo;
 
-export interface NavSubItem {
-  id: string;
-  title: string;
-  url: AppPath;
-  icon?: LucideIcon;
-  badge?: NavBadge;
-  disabled?: boolean;
-  newTab?: boolean;
-}
-
 interface NavItemBase {
   id: string;
   title: string;
   icon?: LucideIcon;
   badge?: NavBadge;
+}
+
+export interface NavSubItem extends NavItemBase {
+  url: AppPath;
   disabled?: boolean;
   newTab?: boolean;
 }
 
-export interface NavMainLinkItem extends NavItemBase {
-  url: AppPath;
-  subItems?: never;
-}
+type NavDestination = { disabled?: false; url: AppPath; newTab?: boolean } | { disabled: true; url?: never };
+
+export type NavMainLinkItem = NavItemBase & NavDestination & { subItems?: never };
 
 export interface NavMainParentItem extends NavItemBase {
+  disabled?: boolean;
   subItems: NavSubItem[];
 }
 
@@ -251,20 +244,6 @@ export const sidebarItems: NavGroup[] = [
           { id: "legacy-finance", title: "Finance V1", url: "/dashboard/finance-v1" },
           { id: "legacy-analytics", title: "Analytics V1", url: "/dashboard/analytics-v1" },
         ],
-      },
-    ],
-  },
-  {
-    id: 4,
-    label: "Misc",
-    items: [
-      {
-        id: "others",
-        title: "Others",
-        url: "/dashboard/coming-soon",
-        icon: SquareArrowUpRight,
-        badge: "soon",
-        disabled: true,
       },
     ],
   },
