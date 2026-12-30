@@ -63,6 +63,11 @@ export const screenGuides: Record<string, Guide | undefined> = {
     description: "Track your holdings and compare monthly gains and losses.",
     sampleData: "-components/data.ts",
   },
+  "/dashboard/health-fitness": {
+    title: "Health & Fitness",
+    description: "Review your daily activity, nutrition, heart rate, and sleep in one place.",
+    sampleData: "-components/heart-data.ts",
+  },
   "/dashboard/pos": {
     title: "Point of sale",
     description: "Build an order, apply a discount, and try a simulated checkout.",

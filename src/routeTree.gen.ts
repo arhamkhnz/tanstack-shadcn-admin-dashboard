@@ -28,6 +28,7 @@ import { Route as mainDashboardDefaultRouteRouteImport } from './routes/(main)/d
 import { Route as mainDashboardEcommerceRouteRouteImport } from './routes/(main)/dashboard/ecommerce/route'
 import { Route as mainDashboardFileManagerRouteRouteImport } from './routes/(main)/dashboard/file-manager/route'
 import { Route as mainDashboardFinanceRouteRouteImport } from './routes/(main)/dashboard/finance/route'
+import { Route as mainDashboardHealthFitnessRouteRouteImport } from './routes/(main)/dashboard/health-fitness/route'
 import { Route as mainDashboardHrRouteRouteImport } from './routes/(main)/dashboard/hr/route'
 import { Route as mainDashboardInfrastructureRouteRouteImport } from './routes/(main)/dashboard/infrastructure/route'
 import { Route as mainDashboardInvoiceRouteRouteImport } from './routes/(main)/dashboard/invoice/route'
@@ -153,6 +154,12 @@ const mainDashboardFinanceRouteRoute =
   mainDashboardFinanceRouteRouteImport.update({
     id: '/finance',
     path: '/finance',
+    getParentRoute: () => mainDashboardRouteRoute,
+  } as any)
+const mainDashboardHealthFitnessRouteRoute =
+  mainDashboardHealthFitnessRouteRouteImport.update({
+    id: '/health-fitness',
+    path: '/health-fitness',
     getParentRoute: () => mainDashboardRouteRoute,
   } as any)
 const mainDashboardHrRouteRoute = mainDashboardHrRouteRouteImport.update({
@@ -296,6 +303,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/ecommerce': typeof mainDashboardEcommerceRouteRoute
   '/dashboard/file-manager': typeof mainDashboardFileManagerRouteRoute
   '/dashboard/finance': typeof mainDashboardFinanceRouteRoute
+  '/dashboard/health-fitness': typeof mainDashboardHealthFitnessRouteRoute
   '/dashboard/hr': typeof mainDashboardHrRouteRoute
   '/dashboard/infrastructure': typeof mainDashboardInfrastructureRouteRoute
   '/dashboard/invoice': typeof mainDashboardInvoiceRouteRoute
@@ -338,6 +346,7 @@ export interface FileRoutesByTo {
   '/dashboard/ecommerce': typeof mainDashboardEcommerceRouteRoute
   '/dashboard/file-manager': typeof mainDashboardFileManagerRouteRoute
   '/dashboard/finance': typeof mainDashboardFinanceRouteRoute
+  '/dashboard/health-fitness': typeof mainDashboardHealthFitnessRouteRoute
   '/dashboard/hr': typeof mainDashboardHrRouteRoute
   '/dashboard/infrastructure': typeof mainDashboardInfrastructureRouteRoute
   '/dashboard/invoice': typeof mainDashboardInvoiceRouteRoute
@@ -382,6 +391,7 @@ export interface FileRoutesById {
   '/(main)/dashboard/ecommerce': typeof mainDashboardEcommerceRouteRoute
   '/(main)/dashboard/file-manager': typeof mainDashboardFileManagerRouteRoute
   '/(main)/dashboard/finance': typeof mainDashboardFinanceRouteRoute
+  '/(main)/dashboard/health-fitness': typeof mainDashboardHealthFitnessRouteRoute
   '/(main)/dashboard/hr': typeof mainDashboardHrRouteRoute
   '/(main)/dashboard/infrastructure': typeof mainDashboardInfrastructureRouteRoute
   '/(main)/dashboard/invoice': typeof mainDashboardInvoiceRouteRoute
@@ -427,6 +437,7 @@ export interface FileRouteTypes {
     | '/dashboard/ecommerce'
     | '/dashboard/file-manager'
     | '/dashboard/finance'
+    | '/dashboard/health-fitness'
     | '/dashboard/hr'
     | '/dashboard/infrastructure'
     | '/dashboard/invoice'
@@ -469,6 +480,7 @@ export interface FileRouteTypes {
     | '/dashboard/ecommerce'
     | '/dashboard/file-manager'
     | '/dashboard/finance'
+    | '/dashboard/health-fitness'
     | '/dashboard/hr'
     | '/dashboard/infrastructure'
     | '/dashboard/invoice'
@@ -512,6 +524,7 @@ export interface FileRouteTypes {
     | '/(main)/dashboard/ecommerce'
     | '/(main)/dashboard/file-manager'
     | '/(main)/dashboard/finance'
+    | '/(main)/dashboard/health-fitness'
     | '/(main)/dashboard/hr'
     | '/(main)/dashboard/infrastructure'
     | '/(main)/dashboard/invoice'
@@ -684,6 +697,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof mainDashboardFinanceRouteRouteImport
       parentRoute: typeof mainDashboardRouteRoute
     }
+    '/(main)/dashboard/health-fitness': {
+      id: '/(main)/dashboard/health-fitness'
+      path: '/health-fitness'
+      fullPath: '/dashboard/health-fitness'
+      preLoaderRoute: typeof mainDashboardHealthFitnessRouteRouteImport
+      parentRoute: typeof mainDashboardRouteRoute
+    }
     '/(main)/dashboard/hr': {
       id: '/(main)/dashboard/hr'
       path: '/hr'
@@ -853,6 +873,7 @@ interface mainDashboardRouteRouteChildren {
   mainDashboardEcommerceRouteRoute: typeof mainDashboardEcommerceRouteRoute
   mainDashboardFileManagerRouteRoute: typeof mainDashboardFileManagerRouteRoute
   mainDashboardFinanceRouteRoute: typeof mainDashboardFinanceRouteRoute
+  mainDashboardHealthFitnessRouteRoute: typeof mainDashboardHealthFitnessRouteRoute
   mainDashboardHrRouteRoute: typeof mainDashboardHrRouteRoute
   mainDashboardInfrastructureRouteRoute: typeof mainDashboardInfrastructureRouteRoute
   mainDashboardInvoiceRouteRoute: typeof mainDashboardInvoiceRouteRoute
@@ -887,6 +908,7 @@ const mainDashboardRouteRouteChildren: mainDashboardRouteRouteChildren = {
   mainDashboardEcommerceRouteRoute: mainDashboardEcommerceRouteRoute,
   mainDashboardFileManagerRouteRoute: mainDashboardFileManagerRouteRoute,
   mainDashboardFinanceRouteRoute: mainDashboardFinanceRouteRoute,
+  mainDashboardHealthFitnessRouteRoute: mainDashboardHealthFitnessRouteRoute,
   mainDashboardHrRouteRoute: mainDashboardHrRouteRoute,
   mainDashboardInfrastructureRouteRoute: mainDashboardInfrastructureRouteRoute,
   mainDashboardInvoiceRouteRoute: mainDashboardInvoiceRouteRoute,
