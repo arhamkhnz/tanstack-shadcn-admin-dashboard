@@ -38,11 +38,9 @@ function Layout() {
           <Outlet />
         </div>
       </div>
-      {/* To remove the guide from both v2 auth pages, delete the div below and the ScreenGuide import.
+      {/* To remove the guide from both v2 auth pages, delete <ScreenGuide /> and its import.
           To disable all guides, set APP_CONFIG.showScreenGuide to false in src/config/app-config.ts. */}
-      <div className="absolute top-2 left-2">
-        <ScreenGuide />
-      </div>
+      <ScreenGuide className="absolute top-2 left-2" />
     </main>
   );
 }

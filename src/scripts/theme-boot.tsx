@@ -1,156 +1,118 @@
-/**
- * Boot script that reads user preference values from cookies or localStorage
- * based on the configured persistence mode.
- *
- * Runs early in <head> to apply the correct data attributes before hydration,
- * preventing layout or theme flicker and keeping the root document fully static.
- */
-import { fontBootRegistry } from "@/lib/fonts/registry";
+import { type FontKey, fontBootRegistry } from "@/lib/fonts/registry";
 import { PREFERENCE_REGISTRY } from "@/lib/preferences/preferences-config";
 
-export function ThemeBootScript() {
-  const registry = JSON.stringify(PREFERENCE_REGISTRY);
-  const fonts = JSON.stringify(fontBootRegistry);
+// Keep this function self-contained. The inline script gets only its source and the registries.
+function initializePreferences(registry: typeof PREFERENCE_REGISTRY, fonts: typeof fontBootRegistry) {
+  const root = document.documentElement;
+  let cookies: string[] | undefined;
 
-  const code = `
-    (function () {
-      try {
-        var root = document.documentElement;
-        var REGISTRY = ${registry};
-        var FONTS = ${fonts};
+  for (const [key, definition] of Object.entries(registry)) {
+    let stored: string | null = null;
 
-        function readCookie(name) {
-          var match = document.cookie.split("; ").find(function(c) {
-            return c.startsWith(name + "=");
-          });
-          return match ? decodeURIComponent(match.split("=")[1]) : null;
+    try {
+      switch (definition.persistence) {
+        case "none":
+          break;
+        case "localStorage":
+          stored = window.localStorage.getItem(key);
+          break;
+        case "client-cookie":
+        case "server-cookie": {
+          cookies ??= document.cookie.split(/;\s*/);
+          const prefix = `${key}=`;
+          const cookie = cookies.find((entry) => entry.startsWith(prefix));
+          if (cookie) stored = decodeURIComponent(cookie.slice(prefix.length));
+          break;
         }
-
-        function readLocal(name) {
-          try {
-            return window.localStorage.getItem(name);
-          } catch (e) {
-            return null;
-          }
-        }
-
-        function readPreference(key, definition) {
-          var mode = definition.persistence;
-          var value = null;
-
-          if (mode === "localStorage") {
-            value = readLocal(key);
-          }
-
-          if (!value && (mode === "client-cookie" || mode === "server-cookie")) {
-            value = readCookie(key);
-          }
-
-          return definition.values.indexOf(value) >= 0 ? value : definition.defaultValue;
-        }
-
-        var preferences = {};
-
-        Object.keys(REGISTRY).forEach(function(key) {
-          var definition = REGISTRY[key];
-          var value = readPreference(key, definition);
-
-          preferences[key] = value;
-          root.setAttribute(definition.attribute, value);
-        });
-
-        var mode = preferences.theme_mode;
-        var resolvedMode =
-          mode === "system" && window.matchMedia
-            ? (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
-            : mode === "dark"
-              ? "dark"
-              : "light";
-
-        root.classList.toggle("dark", resolvedMode === "dark");
-        root.style.colorScheme = resolvedMode;
-
-        function applyFont(font) {
-          root.style.setProperty("--app-font-sans", '"' + font.family + '", ' + font.fallback);
-          root.style.setProperty("--app-font-variation-settings", font.variationSettings || "normal");
-        }
-
-        function loadFont(key, font, onLoaded) {
-          var id = "app-font-stylesheet-" + key;
-          var existingStylesheet = document.getElementById(id);
-
-          if (existingStylesheet) {
-            onLoaded();
-            return;
-          }
-
-          var stylesheet = document.createElement("link");
-          stylesheet.id = id;
-          stylesheet.rel = "stylesheet";
-          stylesheet.href = font.stylesheet;
-          stylesheet.onerror = onLoaded;
-          stylesheet.onload = function() {
-            if (!document.fonts || !document.fonts.load) {
-              onLoaded();
-              return;
-            }
-
-            document.fonts.load('400 1rem "' + font.family + '"', "BESbswy").then(onLoaded, onLoaded);
-          };
-          document.head.appendChild(stylesheet);
-        }
-
-        var defaultFontKey = REGISTRY.font.defaultValue;
-        var defaultFont = FONTS[defaultFontKey];
-        var selectedFontKey = preferences.font;
-        var selectedFont = FONTS[selectedFontKey];
-
-        if (defaultFont) {
-          applyFont(defaultFont);
-        }
-
-        if (selectedFont && selectedFontKey !== defaultFontKey) {
-          var selectedFontReady = false;
-
-          function activateSelectedFont() {
-            if (selectedFontReady) return;
-
-            selectedFontReady = true;
-            applyFont(selectedFont);
-          }
-
-          loadFont(selectedFontKey, selectedFont, activateSelectedFont);
-          window.setTimeout(activateSelectedFont, 2000);
-        }
-
-        function loadFontsInBackground() {
-          Object.keys(FONTS).forEach(function(key) {
-            if (key === defaultFontKey || key === selectedFontKey) return;
-
-            loadFont(key, FONTS[key], function() {});
-          });
-        }
-
-        function scheduleBackgroundFontLoading() {
-          if (window.requestIdleCallback) {
-            window.requestIdleCallback(loadFontsInBackground, { timeout: 2000 });
-            return;
-          }
-
-          window.setTimeout(loadFontsInBackground, 0);
-        }
-
-        if (document.readyState === "complete") {
-          scheduleBackgroundFontLoading();
-        } else {
-          window.addEventListener("load", scheduleBackgroundFontLoading, { once: true });
-        }
-      } catch (e) {
-        console.warn("ThemeBootScript error:", e);
       }
-    })();
-  `;
+    } catch {
+      // Ignore storage errors and use the default value.
+    }
 
-  /* biome-ignore lint/security/noDangerouslySetInnerHtml: required for pre-hydration boot script */
+    const value = definition.values.find((option) => option === stored) ?? definition.defaultValue;
+    root.setAttribute(definition.attribute, value);
+  }
+
+  const mode = root.getAttribute(registry.theme_mode.attribute);
+  const systemDark = mode === "system" && window.matchMedia?.("(prefers-color-scheme: dark)")?.matches;
+  const dark = mode === "dark" || Boolean(systemDark);
+
+  root.classList.toggle("dark", dark);
+  root.style.colorScheme = dark ? "dark" : "light";
+
+  const defaultKey = registry.font.defaultValue;
+  const selectedKey = root.getAttribute(registry.font.attribute) as FontKey;
+
+  function applyFont(key: FontKey) {
+    const font = fonts[key];
+    root.style.setProperty("--app-font-sans", `"${font.family}", ${font.fallback}`);
+    root.style.setProperty("--app-font-variation-settings", font.variationSettings ?? "normal");
+  }
+
+  function loadFont(key: FontKey, onLoaded: () => void = () => undefined) {
+    const id = `app-font-stylesheet-${key}`;
+    if (document.getElementById(id)) {
+      onLoaded();
+      return;
+    }
+
+    const font = fonts[key];
+    const stylesheet = document.createElement("link");
+    stylesheet.id = id;
+    stylesheet.rel = "stylesheet";
+    stylesheet.href = font.stylesheet;
+    stylesheet.onload = () => {
+      if (!document.fonts?.load) {
+        onLoaded();
+        return;
+      }
+
+      document.fonts.load(`400 1rem "${font.family}"`, "BESbswy").then(onLoaded, onLoaded);
+    };
+    stylesheet.onerror = onLoaded;
+    document.head.appendChild(stylesheet);
+  }
+
+  // Keep the default font until the saved font is ready, unless the user has already switched fonts.
+  applyFont(defaultKey);
+  if (selectedKey !== defaultKey) {
+    let ready = false;
+    const activate = () => {
+      if (ready || root.getAttribute(registry.font.attribute) !== selectedKey) return;
+      ready = true;
+      applyFont(selectedKey);
+    };
+
+    loadFont(selectedKey, activate);
+    window.setTimeout(activate, 2000);
+  }
+
+  function loadOtherFonts() {
+    for (const key of Object.keys(fonts) as FontKey[]) {
+      if (key !== defaultKey && key !== selectedKey) loadFont(key);
+    }
+  }
+
+  function scheduleFontLoading() {
+    if (window.requestIdleCallback) {
+      window.requestIdleCallback(loadOtherFonts, { timeout: 2000 });
+    } else {
+      window.setTimeout(loadOtherFonts, 0);
+    }
+  }
+
+  if (document.readyState === "complete") {
+    scheduleFontLoading();
+  } else {
+    window.addEventListener("load", scheduleFontLoading, { once: true });
+  }
+}
+
+const registry = JSON.stringify(PREFERENCE_REGISTRY).replace(/</g, "\\u003c");
+const fonts = JSON.stringify(fontBootRegistry).replace(/</g, "\\u003c");
+const code = `(${initializePreferences.toString()})(${registry}, ${fonts});`;
+
+export function ThemeBootScript() {
+  // biome-ignore lint/security/noDangerouslySetInnerHtml: Inline local code and escaped registry data before hydration.
   return <script dangerouslySetInnerHTML={{ __html: code }} />;
 }

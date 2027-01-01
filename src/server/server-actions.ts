@@ -2,71 +2,48 @@ import { createServerFn } from "@tanstack/react-start";
 import { getCookie, setCookie } from "@tanstack/react-start/server";
 
 import {
-  getPreferencePersistence,
+  isPreferenceValue,
+  PREFERENCE_KEYS,
   PREFERENCE_REGISTRY,
   type PreferenceKey,
   type PreferenceValueMap,
   parsePreference,
 } from "@/lib/preferences/preferences-config";
+import { MAIL_LAYOUT_COOKIE } from "@/routes/(main)/mail/-components/mail-layout-config";
 
-const getValueFromCookieServer = createServerFn({ method: "GET" })
-  .validator((key: string) => key)
-  .handler(({ data: key }) => getCookie(key));
+type PreferenceInput = { key: PreferenceKey; value: PreferenceValueMap[PreferenceKey] };
 
-export async function getValueFromCookie(key: string): Promise<string | undefined> {
-  return getValueFromCookieServer({ data: key });
-}
+export const setPreferenceCookie = createServerFn({ method: "POST" })
+  .validator((data: PreferenceInput) => {
+    // TypeScript types aren't enforced at runtime, so validate incoming preferences.
+    if (!data || !PREFERENCE_KEYS.includes(data.key)) return null;
+    if (PREFERENCE_REGISTRY[data.key].persistence !== "server-cookie" || !isPreferenceValue(data.key, data.value)) {
+      return null;
+    }
 
-type SetCookieInput = {
-  key: string;
-  value: string;
-  options: {
-    path?: string;
-    maxAge?: number;
-  };
-};
-
-const setValueToCookieServer = createServerFn({ method: "POST" })
-  .validator((data: SetCookieInput) => data)
+    return data;
+  })
   .handler(({ data }) => {
+    if (!data) return;
     setCookie(data.key, data.value, {
-      path: data.options.path ?? "/",
-      maxAge: data.options.maxAge ?? 60 * 60 * 24 * 7, // default: 7 days
+      path: "/",
+      maxAge: 60 * 60 * 24 * 7, // 7 days
       sameSite: "lax",
     });
   });
 
-export async function setValueToCookie(
-  key: string,
-  value: string,
-  options: { path?: string; maxAge?: number } = {},
-): Promise<void> {
-  await setValueToCookieServer({ data: { key, value, options } });
-}
+export const getDashboardLayout = createServerFn({ method: "GET" }).handler(() => {
+  function readSidebarPreference<K extends "sidebar_variant" | "sidebar_collapsible">(key: K) {
+    const { persistence } = PREFERENCE_REGISTRY[key];
+    const usesCookie = persistence === "client-cookie" || persistence === "server-cookie";
+    return parsePreference(key, usesCookie ? getCookie(key) : undefined);
+  }
 
-const getPreferenceServer = createServerFn({ method: "GET" })
-  .validator((key: PreferenceKey) => key)
-  .handler(({ data: key }) => {
-    const definition = PREFERENCE_REGISTRY[key];
-    const persistence = getPreferencePersistence(key);
+  return {
+    defaultOpen: getCookie("sidebar_state") !== "false",
+    variant: readSidebarPreference("sidebar_variant"),
+    collapsible: readSidebarPreference("sidebar_collapsible"),
+  };
+});
 
-    if (persistence !== "client-cookie" && persistence !== "server-cookie") {
-      return definition.defaultValue;
-    }
-
-    return parsePreference(key, getCookie(key)?.trim());
-  });
-
-export async function getPreference<K extends PreferenceKey>(key: K): Promise<PreferenceValueMap[K]> {
-  return getPreferenceServer({ data: key }) as Promise<PreferenceValueMap[K]>;
-}
-
-const getDashboardLayoutServer = createServerFn({ method: "GET" }).handler(() => ({
-  defaultOpen: getCookie("sidebar_state") !== "false",
-  variant: parsePreference("sidebar_variant", getCookie("sidebar_variant")?.trim()),
-  collapsible: parsePreference("sidebar_collapsible", getCookie("sidebar_collapsible")?.trim()),
-}));
-
-export async function getDashboardLayout() {
-  return getDashboardLayoutServer();
-}
+export const getMailLayoutCookie = createServerFn({ method: "GET" }).handler(() => getCookie(MAIL_LAYOUT_COOKIE));

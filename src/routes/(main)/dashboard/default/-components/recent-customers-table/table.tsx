@@ -308,7 +308,7 @@ export function RecentCustomersTable({ data }: { data: RecentCustomerRow[] }) {
               disabled={!table.getCanPreviousPage()}
             >
               <span className="sr-only">Go to first page</span>
-              <ChevronsLeft className="size-4" />
+              <ChevronsLeft />
             </Button>
             <Button
               variant="outline"
@@ -318,7 +318,7 @@ export function RecentCustomersTable({ data }: { data: RecentCustomerRow[] }) {
               disabled={!table.getCanPreviousPage()}
             >
               <span className="sr-only">Go to previous page</span>
-              <ChevronLeft className="size-4" />
+              <ChevronLeft />
             </Button>
             <Button
               variant="outline"
@@ -328,7 +328,7 @@ export function RecentCustomersTable({ data }: { data: RecentCustomerRow[] }) {
               disabled={!table.getCanNextPage()}
             >
               <span className="sr-only">Go to next page</span>
-              <ChevronRight className="size-4" />
+              <ChevronRight />
             </Button>
             <Button
               variant="outline"
@@ -338,7 +338,7 @@ export function RecentCustomersTable({ data }: { data: RecentCustomerRow[] }) {
               disabled={!table.getCanNextPage()}
             >
               <span className="sr-only">Go to last page</span>
-              <ChevronsRight className="size-4" />
+              <ChevronsRight />
             </Button>
           </div>
         </div>

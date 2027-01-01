@@ -4,6 +4,7 @@ import { cn } from "cn";
 import { BadgeCheck, Bell, Check, CreditCard, LogOut } from "lucide-react";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -33,9 +34,11 @@ export function AccountSwitcher({
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger nativeButton={false} render={<Avatar className="size-9 rounded-lg" />}>
-        <AvatarImage src={activeUser.avatar || undefined} alt={activeUser.name} />
-        <AvatarFallback>{getInitials(activeUser.name)}</AvatarFallback>
+      <DropdownMenuTrigger render={<Button variant="ghost" size="icon" aria-label="Open account menu" />}>
+        <Avatar className="size-8 rounded-lg *:rounded-[inherit] after:rounded-[inherit]">
+          <AvatarImage src={activeUser.avatar || undefined} alt={activeUser.name} />
+          <AvatarFallback>{getInitials(activeUser.name)}</AvatarFallback>
+        </Avatar>
       </DropdownMenuTrigger>
       <DropdownMenuContent className="min-w-56 space-y-1 rounded-lg" side="bottom" align="end" sideOffset={4}>
         {users.map((user) => (
@@ -46,7 +49,7 @@ export function AccountSwitcher({
             onClick={() => setActiveUser(user)}
           >
             <div className="flex w-full items-center gap-2 px-1 py-1.5">
-              <Avatar className="size-9 rounded-lg">
+              <Avatar className="size-9 rounded-lg *:rounded-[inherit] after:rounded-[inherit]">
                 <AvatarImage src={user.avatar || undefined} alt={user.name} />
                 <AvatarFallback>{getInitials(user.name)}</AvatarFallback>
               </Avatar>

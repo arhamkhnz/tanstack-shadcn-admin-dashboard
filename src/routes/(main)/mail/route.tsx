@@ -1,17 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { SidebarProvider } from "@/components/ui/sidebar";
-import { getValueFromCookie } from "@/server/server-actions";
+import { getMailLayoutCookie } from "@/server/server-actions";
 
 import { mails } from "./-components/data";
 import { MailComponent } from "./-components/mail";
 import { formatMailDates } from "./-components/mail-dates";
-import { getMailLayout, MAIL_LAYOUT_COOKIE } from "./-components/mail-layout-config";
+import { getMailLayout } from "./-components/mail-layout-config";
 import { MailSidebar } from "./-components/mail-sidebar";
 
 export const Route = createFileRoute("/(main)/mail")({
   loader: async () => {
-    const layoutCookie = await getValueFromCookie(MAIL_LAYOUT_COOKIE);
+    const layoutCookie = await getMailLayoutCookie();
 
     // Share one snapshot across SSR and hydration without serializing the messages and attachment icons.
     const now = new Date();

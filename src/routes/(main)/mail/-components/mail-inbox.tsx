@@ -3,7 +3,8 @@ import { Ellipsis, RotateCcw, Search, SlidersHorizontal } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
 import { Separator } from "@/components/ui/separator";
-import { SidebarTrigger } from "@/components/ui/sidebar";
+import { SidebarTrigger, useSidebar } from "@/components/ui/sidebar";
+import { ScreenGuide } from "@/routes/(main)/-components/screen-guide";
 
 import type { Mail } from "./data";
 import { MailList } from "./mail-list";
@@ -14,6 +15,7 @@ interface MailInboxProps {
 }
 
 export function MailInbox({ mails, onSelectMail }: MailInboxProps) {
+  const { isMobile } = useSidebar();
   const pinnedMails = mails.filter((mail) => mail.isPinned);
   const unpinnedMails = mails.filter((mail) => !mail.isPinned);
 
@@ -26,6 +28,8 @@ export function MailInbox({ mails, onSelectMail }: MailInboxProps) {
           <h1 className="text-xl leading-none font-medium">Inbox</h1>
         </div>
         <div className="flex items-center gap-2">
+          {/* On mobile, keep the guide visible in the Inbox toolbar while the sidebar is closed. */}
+          {isMobile && <ScreenGuide className="size-7" />}
           <Button variant="ghost" size="icon-sm" aria-label="Filter inbox">
             <SlidersHorizontal />
           </Button>
