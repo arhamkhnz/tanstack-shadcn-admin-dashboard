@@ -1,4 +1,4 @@
-# Studio Admin — TanStack Start + Base UI
+# Studio Admin - TanStack Start + Base UI
 
 A free, open-source admin dashboard template with 29 ready-to-use screens, built with TanStack Start, TypeScript, Tailwind CSS, and shadcn/ui. Start with one screen or use them all.
 
